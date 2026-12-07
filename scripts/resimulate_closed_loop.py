@@ -34,8 +34,12 @@ def err(qL, qF):
     return np.array([c * d[0] + s * d[1], -s * d[0] + c * d[1], d[2]])
 
 
-def run(mode, alpha_hat):
-    qL = np.array([1.0, 0.0, 0.0]); qF = np.zeros(3)
+QL0 = (2.5, 1.5, 0.0)   # leader initial pose  [x, y, theta]
+QF0 = (0.0, 0.0, 0.0)   # follower initial pose (initial distance ~2.9 m)
+
+
+def run(mode, alpha_hat, qL0=QL0, qF0=QF0):
+    qL = np.array(qL0, float); qF = np.array(qF0, float)
     L, F = [qL.copy()], [qF.copy()]
     for i in range(N):
         t = i * DT

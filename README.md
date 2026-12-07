@@ -11,7 +11,7 @@
 
 <img src="assets/leader_following_sim.gif" width="86%" alt="Closed-loop comparison: feedback only vs proposed">
 
-<sub>Same leader, same initial error. <b>Left:</b> the follower doesn't know the leader's velocity and keeps a steady-state error. <b>Right:</b> the follower estimates it with the state observer-based PIML and closes the gap in about 2 s.</sub>
+<sub>Leader starts at (2.5, 1.5) m, follower at the origin (≈2.9 m apart). <b>Left:</b> the follower doesn't know the leader's velocity and keeps a steady-state error. <b>Right:</b> the follower estimates it with the state observer-based PIML and closes the gap in about 2 s.</sub>
 
 </div>
 
@@ -124,7 +124,7 @@ After a ~3 s transient, the estimate matches the true leader speed to $|\hat\alp
 | Eq. (30) feedback only $u_F=K\hat z$ | none | 0.455 m (does not converge) |
 | **Eq. (29) proposed** | PIML-estimated $\hat v_L$ | **< 0.001 m** |
 
-<sub>Numbers from <code>scripts/resimulate_closed_loop.py</code>: a re-simulation with the paper's gains and the PIML-estimated α(t) from <code>data/parameter_case1.csv</code>.</sub>
+<sub>Numbers from <code>scripts/resimulate_closed_loop.py</code>: a re-simulation with the paper's gains and the PIML-estimated α(t) from <code>data/parameter_case1.csv</code>. Initial poses: leader (2.5, 1.5, 0), follower (0, 0, 0).</sub>
 
 ### Real-robot experiment (2 × TurtleBot3, ROS)
 
