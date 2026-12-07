@@ -33,7 +33,7 @@ This work learns the **dynamics of the tracking-error system directly from data*
 ## Framework
 
 ```mermaid
-flowchart LR
+flowchart TB
     S["Leader–follower<br/>error system z(t)"] -- "output y = Cz" --> O["Robust error-state<br/>observer  ẑₒ(t)"]
     S -. "training data" .-> P
     O --> P["State observer-based PIML<br/>NN(t, z(0), ẑₒ(t))"]
